@@ -1,0 +1,142 @@
+/* Layout: one column with a wide left label rail on desktop; experience is drawn as a PLC ladder (two rails, one rung per role). */
+:root {
+  --paper: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #56677a;
+  --line: #d3dbe3;
+  --signal: #0a6c8f;
+  --signal-soft: #dcedf3;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1820;
+    --surface: #16222d;
+    --ink: #e6edf3;
+    --muted: #92a4b6;
+    --line: #2a3a49;
+    --signal: #5cc3e4;
+    --signal-soft: #17323e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1820;
+  --surface: #16222d;
+  --ink: #e6edf3;
+  --muted: #92a4b6;
+  --line: #2a3a49;
+  --signal: #5cc3e4;
+  --signal-soft: #17323e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 62rem; margin: 0 auto; }
+a { color: var(--signal); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.mono {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.1; margin: 0; }
+
+nav {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  justify-content: space-between; align-items: baseline;
+  padding-block: 1.25rem;
+}
+nav .name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+nav ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+nav ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+nav ul a:hover { color: var(--ink); }
+.theme {
+  font: inherit; font-size: 0.9rem; color: var(--ink); background: none;
+  border: 1px solid var(--line); border-radius: 4px; padding: 0.1rem 0.6rem; cursor: pointer;
+}
+.theme:hover { border-color: var(--signal); }
+
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) 2.5rem; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: clamp(2.4rem, 7.5vw, 4.6rem); font-weight: 700; letter-spacing: -0.025em; max-width: 16ch; }
+.hero h1 em { font-style: normal; color: var(--signal); }
+.hero .lead { max-width: 38rem; font-size: 1.125rem; color: var(--muted); margin: 1.5rem 0 0; }
+.hero .facts { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.75rem; }
+.trace { display: block; width: 100%; max-width: 34rem; height: auto; margin-top: 2.5rem; }
+.trace path { fill: none; stroke: var(--signal); stroke-width: 2; stroke-linejoin: miter; }
+.trace text { fill: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; }
+
+section {
+  padding-block: 3rem; border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem 2.5rem;
+}
+section > header h2 { font-size: 1.5rem; }
+section > header .mono { display: block; margin-bottom: 0.5rem; }
+section > div { min-width: 0; }
+@media (max-width: 760px) { section { grid-template-columns: minmax(0, 1fr); } }
+
+.about p { margin: 0 0 1rem; max-width: 40rem; }
+.about p:last-child { margin: 0; }
+
+.projects { display: grid; gap: 1rem; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }
+.project.lead { border-color: var(--signal); }
+.project h3 { font-size: 1.35rem; margin: 0.35rem 0 0.6rem; }
+.project p { margin: 0 0 0.9rem; max-width: 40rem; }
+.project ul { margin: 0 0 1rem; padding-left: 1.1rem; }
+.project li { margin-bottom: 0.3rem; }
+.project .repo { margin: 1rem 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.project .tags { padding-left: 0; }
+.tags li {
+  font-family: var(--mono); font-size: 0.74rem; padding: 0.2rem 0.55rem;
+  border-radius: 3px; background: var(--signal-soft); color: var(--ink); margin: 0;
+}
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem 2rem; }
+.skills h3 { font-size: 1rem; margin-bottom: 0.6rem; }
+.skills ul { list-style: none; margin: 0; padding: 0; }
+.skills li { padding: 0.3rem 0; border-top: 1px solid var(--line); }
+
+.ladder { position: relative; margin: 0; padding: 0; list-style: none; }
+.ladder::before, .ladder::after { content: ""; position: absolute; top: 0.4rem; bottom: 0.4rem; width: 2px; background: var(--line); }
+.ladder::before { left: 0; }
+.ladder::after { right: 0; }
+.rung { position: relative; padding: 0 1.75rem 2rem; }
+.rung:last-child { padding-bottom: 0; }
+.rung::before { content: ""; position: absolute; left: 0; right: 0; top: 0.85rem; height: 2px; background: var(--line); z-index: 0; }
+.rung::after { content: ""; position: absolute; left: -5px; top: 0.55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--signal); z-index: 2; }
+.rung .card { position: relative; z-index: 1; background: var(--paper); padding: 0.15rem 1rem 0.15rem 0; display: inline-block; max-width: 100%; }
+.rung h3 { font-size: 1.15rem; }
+.rung .role-meta { margin: 0.15rem 0 0.5rem; }
+.rung > p { margin: 0; max-width: 36rem; position: relative; z-index: 1; }
+
+.edu p { margin: 0 0 0.25rem; }
+.edu .deg { font-family: var(--display); font-size: 1.15rem; font-weight: 500; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.links a { display: inline-block; padding: 0.6rem 1rem; border: 1px solid var(--signal); border-radius: 4px; text-decoration: none; font-weight: 500; }
+.links a:hover { background: var(--signal-soft); }
+
+footer { padding-block: 2rem 3rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace path { stroke-dasharray: 900; animation: draw 1.6s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+}
