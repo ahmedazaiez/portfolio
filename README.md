@@ -1,8 +1,8 @@
-# Portfolio
+# Ahmed Azaiez | Portfolio
 
-Personal portfolio site built with React and Vite. It covers my work on Tablineo (a multi-tenant restaurant and canteen SaaS), side projects in computer vision and automation, skills, experience and education.
+Personal portfolio built with React and Vite. It covers my work on a multi-tenant ERP/SaaS platform for restaurants and canteens, industrial computer-vision internships, and personal projects in machine learning.
 
-Design notes: a cool-toned technical look, a signal-trace motif in the header, and an experience timeline drawn as a PLC ladder (two rails, one rung per role). Light and dark themes follow the system setting, with a manual toggle.
+Design: a cobalt color-block hero with a `profile.json` card, oversized headings, filterable project cards, a dated experience timeline, and light and dark themes that follow the system setting with a manual toggle.
 
 ## Run locally
 
@@ -20,9 +20,10 @@ npm run preview
 
 ## Edit the content
 
-All text lives in [`src/data.js`](src/data.js): profile, projects, skills, experience and education. The components only render what is in that file.
+All text lives in [`src/data.js`](src/data.js): profile, contact links, projects, skills, experience, education, languages and certificates. The components only render what is in that file.
 
-To show the Contact section, fill in `email`, `github` and `linkedin` in the `contact` object. Empty values stay hidden. To add a "View on GitHub" link to a project, add a `repo` field to it.
+- To show a "View on GitHub" link on a project card, add a `repo` field to that project.
+- The CV is served from `public/Ahmed_Azaiez_CV.pdf`. Replace the file to update the Download CV button, or remove the file and the button in `src/components/Hero.jsx`.
 
 ## Deploy to GitHub Pages
 
@@ -38,10 +39,10 @@ The site then appears at `https://<your-username>.github.io/<repo-name>/`. Name 
 src/
   data.js            all site content
   App.jsx            page layout and theme toggle
-  components/        Hero, Projects, Skills, Experience, Contact, Section
+  components/        Hero, Projects, Experience, Skills, Contact, Section
   styles.css         design tokens (light and dark) and layout
-public/favicon.svg
-.github/workflows/deploy.yml
+public/              favicon and CV
+.github/workflows/   GitHub Pages deployment
 ```
 
 ## Stack

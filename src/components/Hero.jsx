@@ -1,31 +1,42 @@
 export default function Hero({ profile }) {
-  const [before, accent, after] = profile.headline;
   return (
     <div className="hero">
-      <p className="mono">
-        {profile.title} · {profile.location}
-      </p>
-      <h1>
-        {before}
-        <em>{accent}</em>
-        {after}
-      </h1>
-      <p className="lead">{profile.lead}</p>
-      <div className="facts mono">
-        {profile.facts.map((f) => (
-          <span key={f}>{f}</span>
-        ))}
+      <div className="hero-copy">
+        <p className="mono hero-eyebrow">
+          {profile.title} · {profile.location}
+        </p>
+        <h1>
+          {profile.firstName}
+          <br />
+          {profile.lastName}
+        </h1>
+        <p className="hero-lead">{profile.tagline}</p>
+        <div className="hero-actions">
+          <a className="btn solid" href="#work">
+            See my work
+          </a>
+          <a className="btn ghost" href={profile.cvFile} target="_blank" rel="noopener noreferrer">
+            Download CV
+          </a>
+        </div>
       </div>
-      <svg
-        className="trace"
-        viewBox="0 0 520 70"
-        role="img"
-        aria-label="A digital signal trace stepping from low to high, labeled from PLC to SaaS"
-      >
-        <path d="M0 55 H70 V15 H140 V55 H190 V15 H225 V55 H300 V15 H420 V55 H520" />
-        <text x="0" y="68">PLC</text>
-        <text x="470" y="68">SaaS</text>
-      </svg>
+
+      <aside className="stack-card" aria-label="Current stack">
+        <div className="stack-bar" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <b>profile.json</b>
+        </div>
+        <dl>
+          {profile.stack.map((row) => (
+            <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
     </div>
   );
 }

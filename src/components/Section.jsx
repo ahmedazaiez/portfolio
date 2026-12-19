@@ -1,11 +1,11 @@
-export default function Section({ id, label, title, className = "", children }) {
+export default function Section({ id, label, title, children }) {
   return (
-    <section id={id} className={className}>
-      <header>
-        <span className="mono">{label}</span>
+    <section id={id}>
+      <header className="sec-head">
+        <span className="mono accent">{label}</span>
         <h2>{title}</h2>
       </header>
-      <div>{children}</div>
+      {children}
     </section>
   );
 }
