@@ -217,8 +217,11 @@ section { padding-block: clamp(3rem, 7vw, 5rem) 0; }
 .contact {
   margin-top: clamp(3rem, 7vw, 5rem);
   background: var(--hero-bg); color: var(--hero-fg);
-  border-radius: 20px; padding: clamp(1.75rem, 5vw, 4rem); display: grid; gap: 1rem; padding-block: clamp(2.5rem, 6vw, 4rem);
+  border-radius: 20px; padding: clamp(1.75rem, 5vw, 4rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start;
 }
+.contact-copy { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+@media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } }
 .contact .mono { color: var(--hero-muted); }
 .contact h2 { font-size: clamp(2.2rem, 6vw, 4rem); letter-spacing: -0.03em; }
 .contact p { margin: 0; color: var(--hero-muted); max-width: 34rem; font-size: 1.05rem; }
@@ -234,3 +237,34 @@ footer { padding-block: 2.5rem 3rem; }
   .btn, .project { transition: none; }
   .btn:hover, .project:hover { transform: none; }
 }
+
+/* avatar */
+.avatar { display: block; width: 104px; height: 104px; border-radius: 50%; margin-bottom: 1.5rem; object-fit: cover; border: 3px solid rgba(255, 255, 255, 0.7); }
+.avatar.monogram {
+  display: grid; place-items: center; background: #ffffff; color: var(--hero-bg);
+  font: 700 2.2rem var(--display); letter-spacing: -0.02em;
+}
+
+/* contact form */
+.form-card { background: var(--surface); color: var(--ink); border-radius: 12px; padding: 1.5rem; display: grid; gap: 0.5rem; min-width: 0; }
+.form-card h3 { font-size: 1.4rem; }
+.form-card p { margin: 0 0 0.75rem; color: var(--muted); }
+.form-card label { font-size: 0.85rem; font-weight: 600; margin-top: 0.4rem; }
+.form-card input, .form-card textarea {
+  font: inherit; color: var(--ink); background: var(--bg); width: 100%;
+  border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.75rem;
+}
+.form-card textarea { resize: vertical; min-height: 7rem; }
+.form-card input:focus-visible, .form-card textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.form-card .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn.solid-accent { background: var(--accent); color: var(--accent-ink); border: 0; font: inherit; font-weight: 600; cursor: pointer; margin-top: 0.8rem; justify-self: start; }
+.btn.solid-accent:disabled { opacity: 0.6; cursor: wait; }
+.btn.ghost-dark { border-color: var(--line); color: var(--ink); background: none; font: inherit; font-weight: 600; cursor: pointer; justify-self: start; }
+.form-error { color: #b42318; margin: 0.5rem 0 0; }
+:root[data-theme="dark"] .form-error { color: #ff9b8f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .form-error { color: #ff9b8f; } }
+
+/* uses page */
+.uses-lead { margin: 0; color: var(--muted); max-width: 36rem; }
+.uses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.nav ul a[aria-current="page"] { color: var(--ink); font-weight: 600; }

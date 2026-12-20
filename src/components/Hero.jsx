@@ -1,7 +1,10 @@
+import Avatar from "./Avatar.jsx";
+
 export default function Hero({ profile }) {
   return (
     <div className="hero">
       <div className="hero-copy">
+        <Avatar initials={profile.initials} name={profile.name} />
         <p className="mono hero-eyebrow">
           {profile.title} · {profile.location}
         </p>

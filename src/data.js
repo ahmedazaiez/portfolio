@@ -1,23 +1,24 @@
 // All site content lives here. Edit this file, not the components.
+// Professional work is described at product level only: no internal architecture or client details.
 
 export const profile = {
   name: "Ahmed Azaiez",
   firstName: "Ahmed",
   lastName: "Azaiez",
+  initials: "AA",
   title: "Full Stack Software Engineer",
   location: "Monastir, Tunisia",
   tagline:
-    "I build multi-tenant SaaS with C# .NET and React, from domain model to real-time frontend. I'm drawn to putting computer vision and AI into practical products.",
+    "I build multi-tenant SaaS with C# .NET and React, from the data model to the screen. I'm drawn to putting computer vision and AI into practical products.",
   cvFile: "Ahmed_Azaiez_CV.pdf",
-  now: "Full Stack Engineer at EBS since February 2026",
   stack: [
     { label: "now", value: "Full Stack Engineer, EBS" },
-    { label: "backend", value: "C# · .NET 8/9 · EF Core · SQL Server · SignalR" },
-    { label: "frontend", value: "React · Redux · TypeScript · Ant Design" },
+    { label: "backend", value: "C# · .NET · SQL Server" },
+    { label: "frontend", value: "React · Redux · TypeScript" },
     { label: "also", value: "Python · OpenCV · TensorFlow · C++" },
   ],
   about: [
-    "I'm a full stack engineer with hands-on experience across C# .NET and React. At EBS I work on an ERP and SaaS platform for restaurants and canteens, covering domain modeling, backend architecture, secure authentication and real-time, data-driven screens.",
+    "I'm a full stack engineer with hands-on experience across C# .NET and React. At EBS I work on an ERP and SaaS platform for restaurants and canteens, from backend features to the screens people use every day.",
     "I graduated from ENICarthage in Infotronics Systems Engineering (software and embedded systems). My internships were in industrial computer vision, and my side projects keep me close to machine learning: emotion recognition, gesture control and energy optimization.",
   ],
 };
@@ -26,6 +27,9 @@ export const contact = {
   email: "ahmed.azaiez@enicar.ucar.tn",
   github: "https://github.com/ahmedazaiez",
   linkedin: "https://www.linkedin.com/in/ahmed-azaiez",
+  // Contact form: paste your Formspree form ID here (the part after /f/ in the form URL).
+  // While empty, the form opens the visitor's email app with the message filled in.
+  formEndpoint: "",
 };
 
 export const projectFilters = ["All", "Professional", "AI & vision", "Web"];
@@ -37,27 +41,21 @@ export const projects = [
     featured: true,
     groups: ["Professional", "Web"],
     summary:
-      "A multi-tenant ERP and SaaS platform for the restaurant and canteen sector. Stock, purchasing and POS modules sit next to a separate customer-facing portal.",
+      "A multi-tenant ERP and SaaS platform for the restaurant and canteen sector, with stock, purchasing and point-of-sale modules and a separate customer-facing portal.",
     points: [
-      "Real-time floor management: live table occupancy over SignalR and MassTransit, with a canvas-based floor plan.",
-      "Canteen management: menus, reservations, student groups per school year, and parents linked to several children.",
-      "Flexible billing: price- or meal-count-based subscriptions and an unlimited monthly plan per beneficiary, built as an isolated module.",
-      "Customer portal: access and refresh token authentication, a weekly menu view, and payment and transaction history for each child.",
-      "Allergen safety: staff get a warning at the point of sale when a product conflicts with a customer's declared allergy.",
+      "Full stack work across the C# .NET backend and the React frontend.",
+      "Features for floor and table management, canteen menus and reservations, subscription billing and a customer portal.",
+      "Part of a team shipping to many customer companies on one platform.",
     ],
-    tags: ["C# .NET", "React", "Redux", "Ant Design", "SQL Server", "EF Core", "SignalR", "MassTransit", "JWT"],
+    tags: ["C# .NET", "React", "Redux", "Ant Design", "SQL Server"],
   },
   {
     kind: "Professional · ARMA Consulting · 2024–2025",
     name: "XVision Inspection",
     groups: ["Professional", "AI & vision"],
     summary:
-      "A C# .NET 8 desktop application that configures and runs automated visual inspections of mechanical and electronic components, on top of a C++ OpenCV library for filtering, contour detection and measurement.",
-    points: [
-      "TCP link between the GUI and the vision service for camera setup and job execution, with JSON job serialization.",
-      "Role-based access control through Active Directory and LDAP, deployed as a Windows service.",
-    ],
-    tags: ["C# .NET 8", "C++", "OpenCV", "TCP/IP", "WinForms", "Basler Pylon"],
+      "A C# .NET 8 desktop application for configuring and running automated visual inspections of mechanical and electronic components, built on a C++ OpenCV vision library.",
+    tags: ["C# .NET 8", "C++", "OpenCV", "WinForms"],
   },
   {
     kind: "Personal · Deep learning",
@@ -96,7 +94,7 @@ export const projects = [
 ];
 
 export const skills = [
-  { group: "Backend", items: ["C#", ".NET 8/9", "ASP.NET Core", "Entity Framework Core", "SQL Server", "SignalR", "MassTransit", "JWT", "REST APIs"] },
+  { group: "Backend", items: ["C#", ".NET 8/9", "ASP.NET Core", "Entity Framework Core", "SQL Server", "REST APIs"] },
   { group: "Frontend", items: ["React", "Redux", "Ant Design", "TypeScript", "JavaScript", "HTML", "CSS", "Angular"] },
   { group: "Other languages and web", items: ["Python", "C++", "Java", "Spring Boot", "Django", "FastAPI", "MongoDB"] },
   { group: "Artificial intelligence", items: ["Supervised and unsupervised learning", "Deep learning", "Computer vision", "OpenCV", "MediaPipe", "LLMs and agents"] },
@@ -110,13 +108,10 @@ export const experience = [
     org: "Expert Business Solutions (EBS)",
     mode: "On-site",
     points: [
-      "Design and develop a multi-tenant ERP/SaaS platform for restaurants and canteens: stock, purchasing and sales (POS) modules plus a separate customer portal.",
-      "Implemented a real-time floor management module and a canteen module with menus, reservations, student groups and multi-child parents.",
-      "Built flexible canteen billing, including an unlimited monthly meal plan, as an isolated module that leaves the existing billing logic untouched.",
-      "Built the customer portal with token-based authentication, and contributed to super-admin tenant management: companies, licensing, validation and subscriptions.",
-      "Designed an allergen and dietary warning at the point of sale to prevent unsafe purchases.",
+      "Design and develop features for a multi-tenant ERP/SaaS platform for restaurants and canteens, across the C# .NET backend and the React frontend.",
+      "Work on modules for floor management, canteen management, billing and a customer portal.",
     ],
-    tags: ["C# .NET", "React", "Redux", "Ant Design", "SQL Server", "EF Core", "SignalR", "MassTransit", "JWT", "Multi-tenancy"],
+    tags: ["C# .NET", "React", "Redux", "Ant Design", "SQL Server"],
   },
   {
     dates: "Feb – Jun 2025",
@@ -124,11 +119,10 @@ export const experience = [
     org: "ARMA Consulting",
     mode: "On-site",
     points: [
-      "Designed and developed XVision Inspection, a C# .NET 8 desktop app that configures and runs automated visual inspections, integrating a C++ OpenCV library.",
-      "Implemented TCP communication between the GUI and the vision service, with JSON job serialization.",
-      "Added role-based access control through Active Directory/LDAP and helped deploy the app as a Windows service.",
+      "Designed and developed XVision Inspection, a C# .NET 8 desktop app that configures and runs automated visual inspections of industrial components.",
+      "Integrated a C++ OpenCV vision library and helped deploy the application.",
     ],
-    tags: ["C# .NET 8", "C++", "OpenCV", "TCP/IP", "Active Directory/LDAP", "WinForms", "Basler Pylon"],
+    tags: ["C# .NET 8", "C++", "OpenCV", "WinForms"],
   },
   {
     dates: "Jul – Aug 2024",
@@ -136,10 +130,10 @@ export const experience = [
     org: "ARMA Consulting",
     mode: "On-site",
     points: [
-      "Designed and developed XVision-GUI, a desktop app for configuring industrial computer-vision inspection jobs, with the communication layer to the native vision library.",
-      "Implemented C#/C++ JSON serialization for inspection jobs and parameters, and structured the app around reusable components and design patterns.",
+      "Designed and developed XVision-GUI, a desktop app for configuring industrial computer-vision inspection jobs.",
+      "Structured the application around reusable components and design patterns for maintainability.",
     ],
-    tags: ["C# .NET 8", "C++", "OpenCV", "JSON", "WinForms", "Design patterns"],
+    tags: ["C# .NET 8", "C++", "OpenCV", "WinForms", "Design patterns"],
   },
   {
     dates: "Jun – Jul 2022",
@@ -147,7 +141,7 @@ export const experience = [
     org: "SFM Technologies",
     mode: "On-site",
     points: [
-      "Developed a web application with AngularJS and Spring Boot that handled user logins and integrated multi-channel communication (OTT) into a price tracking tool.",
+      "Developed a web application with AngularJS and Spring Boot that handled user logins and integrated multi-channel communication into a price tracking tool.",
     ],
     tags: ["AngularJS", "Spring Boot", "Java", "MySQL", "Scrum"],
   },
@@ -179,3 +173,48 @@ export const certificates = [
   "Beginners Guide to Apache Kafka with SpringBoot",
   "The Java Learning Guide",
 ].map((title) => ({ issuer: "Udemy", title }));
+
+// Content of the /uses page (open it with #uses). Add hardware, OS or editor settings
+// by adding groups or items here.
+export const uses = [
+  {
+    group: "Languages I reach for",
+    items: [
+      { name: "C#", note: "Backend and desktop work" },
+      { name: "TypeScript and JavaScript", note: "React frontends" },
+      { name: "Python", note: "Computer vision and machine learning projects" },
+      { name: "C++", note: "Native vision libraries" },
+    ],
+  },
+  {
+    group: "Editors and IDEs",
+    items: [
+      { name: "Visual Studio", note: "C# and .NET" },
+      { name: "IntelliJ IDEA", note: "Java and Spring Boot" },
+      { name: "PyCharm", note: "Python and Django" },
+    ],
+  },
+  {
+    group: "Frontend",
+    items: [
+      { name: "React with Redux", note: "State and data flow" },
+      { name: "Ant Design", note: "Component library for data-heavy screens" },
+    ],
+  },
+  {
+    group: "Vision and ML",
+    items: [
+      { name: "OpenCV", note: "Image processing and detection" },
+      { name: "MediaPipe", note: "Hand tracking for gesture control" },
+      { name: "TensorFlow and Keras", note: "Model training" },
+    ],
+  },
+  {
+    group: "Workflow",
+    items: [
+      { name: "Git and GitLab", note: "Version control" },
+      { name: "CMake", note: "C++ builds" },
+      { name: "n8n", note: "Automation experiments" },
+    ],
+  },
+];
